@@ -10,6 +10,8 @@ The clips:
 
 - `clips/loopback_e200_10M_s16.iq.zst`: an AntSDR E200 TX→RX cable loop with a 30 dB pad, recorded on 2026-12-20. Both LOs are at 1297 MHz (not 1030, so as not to interrogate real transponders). The TX loops a 2 ms iqgen cycle of 8 interrogations, listed in `loopback_e200_tx.txt`. In this hardware every P6 is followed by about 8 µs of carrier at −13 dB. The clip has 23 windows that once decoded as wrong 112-bit messages, and `validate.py` fails on any decode that was not transmitted.
 
+- `clips/fading_p6_10M_s16.iq.zst`: 5 hand-picked windows from the same off-air capture. Three are real UF0 interrogations whose P6 loses about 6.6 dB in its last third, which a too-strict level check once rejected. Two are UF4 whose P2 runs into the P6, so the time must be the P6 edge. `expected/fading_p6.jsonl` was written by hand.
+
 The expected output is in `expected/*.jsonl` (dump1030 `--start-us 0 --all`).
 
 ## Running the check

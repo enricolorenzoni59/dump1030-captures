@@ -1,0 +1,5 @@
+{"type":"uplink","sample":3000,"uf":0,"hex":"000000002005FC"}
+{"type":"uplink","sample":8000,"uf":0,"hex":"000000007A17FF"}
+{"type":"uplink","sample":13000,"uf":0,"hex":"000000002005FC"}
+{"type":"uplink","sample":18016,"uf":4,"hex":"20038C005D4741"}
+{"type":"uplink","sample":23015,"uf":4,"hex":"20038C0055DD80"}

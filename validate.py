@@ -12,7 +12,8 @@ import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIPS = [("windows", "clips/windows_10M_s16.iq.zst"), ("cont250ms", "clips/cont250ms_10M_s16.iq.zst"),
-         ("loopback_e200", "clips/loopback_e200_10M_s16.iq.zst")]
+         ("loopback_e200", "clips/loopback_e200_10M_s16.iq.zst"),
+         ("fading_p6", "clips/fading_p6_10M_s16.iq.zst")]
 # for the loopback the transmitted messages are known: any other decode is wrong
 KNOWN = {"loopback_e200": "clips/loopback_e200_tx.txt"}
 

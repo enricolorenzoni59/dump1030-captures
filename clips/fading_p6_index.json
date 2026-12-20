@@ -1,0 +1,3 @@
+{"source": "rpi248 unfiltered Airspy R2, 1030 MHz, 10 Msps int16, 2026-12-20 (same capture as windows_*)",
+ "note": "5 windows of 5000 samples (-300 us .. +200 us around the P6). 3 real UF0 (ACAS) whose P6 power falls ~6.6 dB in its last third, and 2 UF4 whose P2 runs into the P6 (timing must be the P6 edge, 1.5 us after P2).",
+ "src_samples": [55832185, 56079315, 56119714, 122300610, 242069139]}
