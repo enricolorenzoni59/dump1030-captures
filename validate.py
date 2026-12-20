@@ -9,7 +9,10 @@ Exit 1 if any expected decode is lost or changed. New decodes are reported, not 
 import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS = [("windows", "clips/windows_10M_s16.iq.zst"), ("cont250ms", "clips/cont250ms_10M_s16.iq.zst")]
+CLIPS = [("windows", "clips/windows_10M_s16.iq.zst"), ("cont250ms", "clips/cont250ms_10M_s16.iq.zst"),
+         ("loopback_e200", "clips/loopback_e200_10M_s16.iq.zst")]
+# for the loopback the transmitted messages are known: any other decode is wrong
+KNOWN = {"loopback_e200": "clips/loopback_e200_tx.txt"}
 
 
 def run(dump, clip):
@@ -52,6 +55,12 @@ def main():
         for k in lost[:20]: print("  LOST", *k)
         for k in new[:20]: print("  new ", *k)
         bad += len(lost)
+        if name in KNOWN:
+            ok = {l.split()[2] for l in open(os.path.join(HERE, KNOWN[name]))}
+            wrong = [g for g in got if g[1] not in ok]
+            print(f"  decodes not transmitted: {len(wrong)}")
+            for k in wrong[:10]: print("  WRONG", *k)
+            bad += len(wrong)
     sys.exit(1 if bad else 0)
 
 

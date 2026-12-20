@@ -8,6 +8,8 @@ The clips:
 - `clips/windows_10M_s16.iq.zst`: every P6 pulse from a 120 s capture, cut as windows from −200 µs to +P6+100 µs and concatenated. `windows_index.json` gives the original sample position of each window. The interrogators are Poggio Renatico (SI 35), Linate (II 3), Mont Agel (SI 19) and others.
 - `clips/cont250ms_10M_s16.iq.zst`: 250 ms of continuous signal, for false positives on real noise.
 
+- `clips/loopback_e200_10M_s16.iq.zst`: an AntSDR E200 TX→RX cable loop with a 30 dB pad, recorded on 2026-12-20. Both LOs are at 1297 MHz (not 1030, so as not to interrogate real transponders). The TX loops a 2 ms iqgen cycle of 8 interrogations, listed in `loopback_e200_tx.txt`. In this hardware every P6 is followed by about 8 µs of carrier at −13 dB. The clip has 23 windows that once decoded as wrong 112-bit messages, and `validate.py` fails on any decode that was not transmitted.
+
 The expected output is in `expected/*.jsonl` (dump1030 `--start-us 0 --all`).
 
 ## Running the check
