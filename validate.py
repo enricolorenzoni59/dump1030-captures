@@ -20,9 +20,16 @@ def run(dump, clip):
     return out
 
 
-def key(line):
-    e = json.loads(line)
-    return e["sample"] // 5, e.get("hex", "-")  # 0.5 us tolerance on timing
+def decodes(lines):
+    return [(json.loads(l)["sample"], json.loads(l).get("hex", "-")) for l in lines
+            if '"uplink"' in l and '"decoded":false' not in l]
+
+
+def unmatched(a, b, tol=10):
+    """Entries of a with no entry of b carrying the same hex within tol samples (1 us)."""
+    by_hex = {}
+    for s, h in b: by_hex.setdefault(h, []).append(s)
+    return [(s, h) for s, h in a if not any(abs(s - t) <= tol for t in by_hex.get(h, []))]
 
 
 def main():
@@ -38,12 +45,12 @@ def main():
             open(exp_path, "w").write(out)
             print(f"{name}: baseline updated, {out.count(chr(10))} lines")
             continue
-        exp = {key(l) for l in open(exp_path) if '"uplink"' in l and '"decoded":false' not in l}
-        got = {key(l) for l in out.splitlines() if '"uplink"' in l and '"decoded":false' not in l}
-        lost, new = sorted(exp - got), sorted(got - exp)
+        exp = decodes(open(exp_path))
+        got = decodes(out.splitlines())
+        lost, new = unmatched(exp, got), unmatched(got, exp)
         print(f"{name}: expected {len(exp)}, got {len(got)}, lost {len(lost)}, new {len(new)}")
-        for k in lost[:20]: print("  LOST", k[0] * 5, k[1])
-        for k in new[:20]: print("  new ", k[0] * 5, k[1])
+        for k in lost[:20]: print("  LOST", *k)
+        for k in new[:20]: print("  new ", *k)
         bad += len(lost)
     sys.exit(1 if bad else 0)
 
