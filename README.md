@@ -1,6 +1,6 @@
-# dump1030-captures (private)
+# dump1030-captures
 
-These are real 1030 MHz captures used to check dump1030 for regressions.
+These are real 1030 MHz captures used to check [dump1030](https://github.com/enricolorenzoni59/dump1030) for regressions. The code is GPL-3.0-or-later; the captures are released under CC BY 4.0.
 
 All clips come from rpi248 (Ferrara, 44.83N 11.66E) on 2026-12-20, recorded with an unfiltered Airspy R2 on a 1090 MHz antenna. Format: 10 Msps interleaved int16 IQ, compressed with zstd.
 
