@@ -1,6 +1,6 @@
 # dump1030-captures
 
-These are real 1030 MHz captures used to check [dump1030](https://github.com/enricolorenzoni59/dump1030) for regressions. The code is GPL-3.0-or-later; the captures are released under CC BY 4.0.
+These are real 1030 MHz captures used to check [dump1030](https://github.com/enricolorenzoni59/dump1030) for regressions. See [License](#license) below.
 
 All clips come from rpi248 (Ferrara, 44.83N 11.66E) on 2026-12-20, recorded with an unfiltered Airspy R2 on a 1090 MHz antenna. Format: 10 Msps interleaved int16 IQ, compressed with zstd.
 
@@ -27,3 +27,14 @@ The 2026-12-20 baseline was checked against the earlier Python decoder:
 - 154 decodes agree;
 - dump1030 finds about 100 more, with consistent, repeated addresses;
 - Python had 10 discrepancies, which were its own errors: one-chip slips UF11→UF5, and a TCAS broadcast it read as an addressed UF16.
+
+## License
+
+**Captures and expected outputs** (`clips/`, `expected/`): Copyright (C) 2026 Enrico Lorenzoni, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full legal code is in [LICENSE](LICENSE). In short:
+- you may share and adapt them with attribution;
+- you may not use them commercially without permission;
+- derived works must use the same license.
+
+For commercial use, contact the author.
+
+**Code** (`validate.py`): GPL-3.0-or-later, like dump1030. See [LICENSE-GPL-3.0](LICENSE-GPL-3.0).

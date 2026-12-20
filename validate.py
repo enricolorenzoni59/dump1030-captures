@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Enrico Lorenzoni
 """Regression check of dump1030 against real 1030 MHz captures.
 
 usage: validate.py [--dump PATH] [--update]
